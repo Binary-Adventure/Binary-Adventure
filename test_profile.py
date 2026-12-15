@@ -85,7 +85,7 @@ class BuildTest(unittest.TestCase):
 
     def test_build_and_add_block(self):
         info = build.build(self.data, self.tmp, ROOT / "banner.css")
-        self.assertEqual((info["width"], info["height"]), (1000, 430))
+        self.assertEqual((info["width"], info["height"]), (1120, 490))
         svg = (self.tmp / "assets" / "header.svg").read_text(encoding="utf-8")
         root = ET.fromstring(svg)
         self.assertTrue(root.tag.endswith("svg"))
@@ -97,7 +97,7 @@ class BuildTest(unittest.TestCase):
         p.add_block("веб", ["FastAPI", "HTML", "CSS", "JS"], block_id="web")
         p.save()
         info = build.build(self.data, self.tmp, ROOT / "banner.css")
-        self.assertEqual((info["width"], info["height"]), (1000, 548))
+        self.assertEqual((info["width"], info["height"]), (1120, 608))
         self.assertEqual(info["rows"], 3)
         root = ET.fromstring((self.tmp / "assets" / "header.svg").read_text(encoding="utf-8"))
         texts = " ".join("".join(el.itertext()) for el in root.iter() if el.tag.endswith("text"))

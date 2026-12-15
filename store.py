@@ -100,6 +100,11 @@ def validate(data):
     columns = layout.get("columns", 3)
     if isinstance(columns, bool) or not isinstance(columns, int) or not 2 <= columns <= 4:
         raise ProfileError("layout.columns must be an integer from 2 to 4")
+    for key in ("pad_x", "pad_y"):
+        value = layout.get(key, 0)
+        if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 400:
+            raise ProfileError(f"layout.{key} must be an integer from 0 to 400")
+        layout[key] = value
     layout["columns"] = columns
     data["layout"] = layout
 
@@ -287,7 +292,7 @@ class Profile:
             raise ProfileError("a block must keep at least one item")
         return items.pop(pos)
 
-    def set_header(self, name=None, suffix=None, tagline=None, note=None, columns=None):
+    def set_header(self, name=None, suffix=None, tagline=None, note=None, columns=None, pad_x=None, pad_y=None):
         profile = self.data["profile"]
         for key, value in (("name", name), ("suffix", suffix), ("tagline", tagline)):
             if value is not None:
@@ -298,8 +303,13 @@ class Profile:
             if not isinstance(note, str):
                 raise ProfileError("profile.note must be a string")
             profile["note"] = note.strip()
+        layout = self.data.setdefault("layout", {})
         if columns is not None:
-            self.data.setdefault("layout", {})["columns"] = columns
+            layout["columns"] = columns
+        if pad_x is not None:
+            layout["pad_x"] = pad_x
+        if pad_y is not None:
+            layout["pad_y"] = pad_y
         validate(self.data)
         return profile
 

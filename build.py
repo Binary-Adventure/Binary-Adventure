@@ -197,11 +197,14 @@ def plan_layout(cfg, d):
         span = cols - c if tile["kind"] == "contacts" else 1
         placed.append((tile, r, c, span))
     rows = (len(tiles) + cols - 1) // cols
-    height = HEADER_GY + rows * row_h + (rows - 1) * GAP + BOTTOM_MARGIN
+    base_height = HEADER_GY + rows * row_h + (rows - 1) * GAP + BOTTOM_MARGIN
+    pad_x = cfg.get("pad_x", 0)
+    pad_y = cfg.get("pad_y", 0)
 
     return {
         "columns": cols, "tw": tw, "inner_w": inner_w, "row_h": row_h, "rows": rows,
-        "height": height, "placed": placed,
+        "base_height": base_height, "pad_x": pad_x, "pad_y": pad_y,
+        "width": W + 2 * pad_x, "height": base_height + 2 * pad_y, "placed": placed,
         "label_font": label_font, "label_size": label_style[0], "label_tracking": label_style[1],
         "value_font": value_font, "value_size": value_font.size / S,
         "contact_font": contact_font, "contact_size": contact_font.size / S if contact_font else None,
@@ -246,7 +249,9 @@ def markdown_alt(text):
 def render_svg(cfg, css_text):
     d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     plan = plan_layout(cfg, d)
-    H = plan["height"]
+    H = plan["base_height"]
+    canvas_w, canvas_h = plan["width"], plan["height"]
+    pad_x, pad_y = plan["pad_x"], plan["pad_y"]
     prof = cfg["profile"]
     alt = build_alt(cfg)
 
@@ -258,8 +263,8 @@ def render_svg(cfg, css_text):
     tag_size = f_tag.size / S
 
     out = []
-    out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{fnum(H)}" '
-               f'viewBox="0 0 {W} {fnum(H)}" role="img" aria-labelledby="title desc">')
+    out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{fnum(canvas_w)}" height="{fnum(canvas_h)}" '
+               f'viewBox="0 0 {fnum(canvas_w)} {fnum(canvas_h)}" role="img" aria-labelledby="title desc">')
     out.append(f'<title id="title">{esc(prof["name"] + prof["suffix"])} — {esc(prof["tagline"])}</title>')
     out.append(f'<desc id="desc">{esc(alt)}</desc>')
     out.append(f'<style><![CDATA[\n{css_text}\n]]></style>')
@@ -280,21 +285,24 @@ def render_svg(cfg, css_text):
                '</pattern>')
     out.append("</defs>")
 
-    # background
-    out.append(f'<rect width="{W}" height="{fnum(H)}" fill="url(#bg)"/>')
-    out.append(f'<ellipse cx="180" cy="40" rx="320" ry="190" fill="url(#glow1)"/>')
-    out.append(f'<ellipse cx="850" cy="{fnum(H - 50)}" rx="280" ry="180" fill="url(#glow2)"/>')
-    out.append(f'<rect width="{W}" height="{fnum(H)}" fill="url(#grid)"/>')
+    # background (full frame, including safe padding)
+    out.append(f'<rect width="{fnum(canvas_w)}" height="{fnum(canvas_h)}" fill="url(#bg)"/>')
+    out.append(f'<ellipse cx="{fnum(pad_x + 180)}" cy="{fnum(pad_y + 40)}" rx="320" ry="190" fill="url(#glow1)"/>')
+    out.append(f'<ellipse cx="{fnum(pad_x + 850)}" cy="{fnum(pad_y + H - 50)}" rx="280" ry="180" fill="url(#glow2)"/>')
+    out.append(f'<rect width="{fnum(canvas_w)}" height="{fnum(canvas_h)}" fill="url(#grid)"/>')
 
-    # corner ticks
+    # corner ticks sit on the outer frame corners
     m, ln = 22, 9
     ticks = [
         f"M{m} {m} h{ln} M{m} {m} v{ln}",
-        f"M{W - m} {m} h{-ln} M{W - m} {m} v{ln}",
-        f"M{m} {fnum(H - m)} h{ln} M{m} {fnum(H - m)} v{-ln}",
-        f"M{W - m} {fnum(H - m)} h{-ln} M{W - m} {fnum(H - m)} v{-ln}",
+        f"M{fnum(canvas_w - m)} {m} h{-ln} M{fnum(canvas_w - m)} {m} v{ln}",
+        f"M{m} {fnum(canvas_h - m)} h{ln} M{m} {fnum(canvas_h - m)} v{-ln}",
+        f"M{fnum(canvas_w - m)} {fnum(canvas_h - m)} h{-ln} M{fnum(canvas_w - m)} {fnum(canvas_h - m)} v{-ln}",
     ]
     out.append(f'<path class="tick" d="{" ".join(ticks)}"/>')
+
+    # content layer shifted by the frame padding
+    out.append(f'<g transform="translate({fnum(pad_x)} {fnum(pad_y)})">')
 
     # header
     by_word = baseline(d, 78, f_word)
@@ -366,6 +374,7 @@ def render_svg(cfg, css_text):
             out.append(f'<text class="value" x="{fnum(tx0 + 18)}" y="{fnum(baseline(d, cyy, f_val))}" '
                        f'font-size="{fnum(value_size)}">{"".join(spans)}</text>')
 
+    out.append("</g>")
     out.append("</svg>")
     return "\n".join(out) + "\n", plan, alt
 
@@ -397,6 +406,8 @@ def build(data_path=DATA_PATH, out_dir=ROOT, css_path=CSS_PATH):
     cfg = {
         "profile": data["profile"],
         "columns": data["layout"]["columns"],
+        "pad_x": data["layout"].get("pad_x", 0),
+        "pad_y": data["layout"].get("pad_y", 0),
         "blocks": data["blocks"],
         "contacts": data.get("contacts"),
     }
@@ -405,12 +416,12 @@ def build(data_path=DATA_PATH, out_dir=ROOT, css_path=CSS_PATH):
 
     root = ET.fromstring(svg_text)  # self-check: valid XML
     assert root.tag.endswith("svg")
-    assert root.attrib["width"] == str(W)
+    assert root.attrib["width"] == fnum(plan["width"])
     assert root.attrib["height"] == fnum(plan["height"])
     assert plan["rows"] * plan["columns"] >= len(cfg["blocks"]) + (1 if cfg["contacts"] else 0)
     for _, r, c, span in plan["placed"]:
         assert 0 <= c and c + span <= plan["columns"]
-        assert HEADER_GY + (r + 1) * plan["row_h"] + r * GAP <= plan["height"] - BOTTOM_MARGIN
+        assert HEADER_GY + (r + 1) * plan["row_h"] + r * GAP <= plan["base_height"] - BOTTOM_MARGIN
 
     header_path = out_dir / "assets" / "header.svg"
     header_path.parent.mkdir(parents=True, exist_ok=True)
@@ -422,11 +433,12 @@ def build(data_path=DATA_PATH, out_dir=ROOT, css_path=CSS_PATH):
 
     info = {
         "svg": header_path, "readme": readme_path, "preview": preview_path,
-        "width": W, "height": plan["height"], "rows": plan["rows"], "columns": plan["columns"],
+        "width": plan["width"], "height": plan["height"], "rows": plan["rows"], "columns": plan["columns"],
         "blocks": len(cfg["blocks"]), "contacts": bool(cfg["contacts"]),
     }
-    print(f"build: {data_path.name} -> {header_path} {W}x{fnum(plan['height'])} "
-          f"({len(cfg['blocks'])} blocks + {'contacts' if cfg['contacts'] else 'no contacts'}, "
+    print(f"build: {data_path.name} -> {header_path} {fnum(plan['width'])}x{fnum(plan['height'])} "
+          f"(content {W}x{fnum(plan['base_height'])}, pad {plan['pad_x']}/{plan['pad_y']}; "
+          f"{len(cfg['blocks'])} blocks + {'contacts' if cfg['contacts'] else 'no contacts'}, "
           f"{plan['columns']} cols, {plan['rows']} rows); {readme_path.name}, {preview_path.name} updated")
     return info
 

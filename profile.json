@@ -6,7 +6,9 @@
     "note": ""
   },
   "layout": {
-    "columns": 3
+    "columns": 3,
+    "pad_x": 60,
+    "pad_y": 30
   },
   "blocks": [
     {

@@ -108,13 +108,15 @@ def main(argv=None):
     lt = lns.add_parser("title", help="set contacts tile title")
     lt.add_argument("title")
 
-    h = sub.add_parser("header", help="update name/suffix/tagline/note/columns")
+    h = sub.add_parser("header", help="update name/suffix/tagline/note/columns/frame padding")
     h.add_argument("--name")
     h.add_argument("--suffix")
     h.add_argument("--tagline")
     h.add_argument("--note", help="optional top-right slot text; empty string hides it")
     h.add_argument("--clear-note", action="store_true", help="hide the optional top-right note")
     h.add_argument("--columns", type=int)
+    h.add_argument("--pad-x", type=int, help="extra frame padding left/right in logical px (shrinks content on GitHub)")
+    h.add_argument("--pad-y", type=int, help="extra frame padding top/bottom in logical px")
 
     sub.add_parser("build", help="rebuild assets/header.svg, README.md, preview.html")
 
@@ -175,11 +177,13 @@ def main(argv=None):
         elif args.cmd == "header":
             if args.clear_note and args.note is not None:
                 raise ProfileError("header: pass either --note or --clear-note, not both")
-            if all(v is None for v in (args.name, args.suffix, args.tagline, args.note, args.columns)) and not args.clear_note:
-                raise ProfileError("header: pass at least one of --name/--suffix/--tagline/--note/--clear-note/--columns")
+            if all(v is None for v in (args.name, args.suffix, args.tagline, args.note, args.columns,
+                                       args.pad_x, args.pad_y)) and not args.clear_note:
+                raise ProfileError("header: pass at least one of --name/--suffix/--tagline/--note/"
+                                   "--clear-note/--columns/--pad-x/--pad-y")
             note = "" if args.clear_note else args.note
             profile.set_header(name=args.name, suffix=args.suffix, tagline=args.tagline,
-                               note=note, columns=args.columns)
+                               note=note, columns=args.columns, pad_x=args.pad_x, pad_y=args.pad_y)
             print("header updated")
             changed = True
         if changed:

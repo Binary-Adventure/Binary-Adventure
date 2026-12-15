@@ -118,6 +118,10 @@ class BuildTest(unittest.TestCase):
         self.assertIn("ПРОВЕРКА", ru_svg)
         ru_readme = (self.tmp / "README.ru.md").read_text(encoding="utf-8")
         self.assertIn("header-ru-dark.svg", ru_readme)
+        self.assertIn("README.md", ru_readme)
+        readme = (self.tmp / "README.md").read_text(encoding="utf-8")
+        self.assertIn("README.ru.md", readme)
+        self.assertIn("<strong>English</strong>", readme)
 
 
 if __name__ == "__main__":

@@ -4,3 +4,4 @@
   <source media="(prefers-color-scheme: light)" srcset="assets/header-ru-light.svg">
   <img alt="Milat.dev — Python · парсеры · боты · автоматизация. Стек и навыки: язык — Python, asyncio, SQL; данные — PostgreSQL, SQLite, pandas, pdfplumber; боты — aiogram 3, discord.py, FastAPI; проверка — pytest, CI, валидация данных; инструменты — Docker, Redis, Git, Excel. Связь: t.me/milat_contact, kwork.ru/user/_milat." src="assets/header-ru-dark.svg">
 </picture>
+<p align="center"><sub><a href="README.md">English</a> · <strong>Русский</strong></sub></p>

@@ -1,0 +1,52 @@
+{
+  "locale": "ru",
+  "strings": {
+    "skills": "Стек и навыки",
+    "contact": "Связь"
+  },
+  "profile": {
+    "name": "Milat",
+    "suffix": ".dev",
+    "tagline": "Python · парсеры · боты · автоматизация",
+    "note": ""
+  },
+  "layout": {
+    "columns": 3,
+    "pad_x": 0,
+    "pad_y": 0
+  },
+  "blocks": [
+    {
+      "id": "lang",
+      "title": "язык",
+      "items": ["Python", "asyncio", "SQL"]
+    },
+    {
+      "id": "data",
+      "title": "данные",
+      "items": ["PostgreSQL", "SQLite", "pandas", "pdfplumber"]
+    },
+    {
+      "id": "bots",
+      "title": "боты",
+      "items": ["aiogram 3", "discord.py", "FastAPI"]
+    },
+    {
+      "id": "qa",
+      "title": "проверка",
+      "items": ["pytest", "CI", "валидация данных"]
+    },
+    {
+      "id": "tools",
+      "title": "инструменты",
+      "items": ["Docker", "Redis", "Git", "Excel"]
+    }
+  ],
+  "contacts": {
+    "title": "связь",
+    "links": [
+      "https://t.me/milat_contact",
+      "https://kwork.ru/user/_milat"
+    ]
+  }
+}

@@ -36,13 +36,15 @@ def parse_items(value):
 def rebuild(profile, enabled=True):
     profile.save()
     if enabled:
-        build(data_path=profile.path, out_dir=profile.path.parent)
+        default = profile.path.parent / "profile.json"
+        target = default if default.exists() else profile.path
+        build(data_path=target, out_dir=profile.path.parent)
 
 
 def print_profile(profile):
     data = profile.data
     prof = data["profile"]
-    print(f"{prof['name']}{prof['suffix']} — {prof['tagline']}   {prof['handle']}   cols={data['layout']['columns']}")
+    print(f"[{data['locale']}] {prof['name']}{prof['suffix']} — {prof['tagline']}   cols={data['layout']['columns']}")
     for i, block in enumerate(data["blocks"]):
         print(f"[{i}] {block['id']:<12} {block['title']:<13} " + " · ".join(block["items"]))
     if data.get("contacts"):

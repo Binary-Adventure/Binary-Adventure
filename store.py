@@ -74,6 +74,13 @@ def validate(data):
     """Validate and normalise the profile data in place; returns data."""
     if not isinstance(data, dict):
         raise ProfileError("profile root must be a JSON object")
+    locale = data.get("locale")
+    if not isinstance(locale, str) or not re.fullmatch(r"[a-z]{2,3}", locale):
+        raise ProfileError("locale must be a short language code (e.g. en, ru)")
+    strings = data.get("strings", {})
+    if not isinstance(strings, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in strings.items()):
+        raise ProfileError("strings must be an object of strings")
+    data["strings"] = strings
     profile = data.get("profile")
     if not isinstance(profile, dict):
         raise ProfileError("profile section is required")

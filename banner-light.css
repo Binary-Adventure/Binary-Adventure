@@ -7,22 +7,22 @@
 .word-accent { fill: #5f64f4; }
 .tagline {
   font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
-  fill: #58617a;
+  fill: #4d566f;
 }
 .note {
   font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
-  fill: #6d748a;
+  fill: #606880;
 }
 .tick {
   fill: none;
-  stroke: #8d94ab;
+  stroke: #7d85a0;
   stroke-opacity: 0.55;
   stroke-width: 1;
 }
-.divider { stroke: #d9deec; stroke-width: 1; }
+.divider { stroke: #c9d0e2; stroke-width: 1; }
 .tile {
   fill: #ffffff;
-  stroke: #d5daeb;
+  stroke: #cbd2e4;
   stroke-width: 1;
 }
 .tile-hi {
@@ -34,27 +34,27 @@
 .label {
   font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
   font-weight: 600;
-  fill: #5a637a;
+  fill: #4f5870;
 }
 .plus {
   font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
   font-weight: 600;
-  fill: #8a90a8;
+  fill: #7c839c;
 }
 .value {
   font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
-  fill: #1c1f2a;
+  fill: #171a24;
 }
-.sep { fill: #9aa1b8; }
+.sep { fill: #8a92aa; }
 .contact {
-  fill: #eef0ff;
+  fill: #e9ecff;
   stroke: #5f64f4;
-  stroke-opacity: 0.75;
+  stroke-opacity: 0.8;
   stroke-width: 1;
 }
-.contact-label { fill: #4b50d4; }
+.contact-label { fill: #454acf; }
 .contact-link {
   font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
-  fill: #1c1f2a;
+  fill: #171a24;
 }
-.contact-link-muted { fill: #5a637a; }
+.contact-link-muted { fill: #4f5870; }

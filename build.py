@@ -55,13 +55,13 @@ THEMES = {
     },
     "light": {
         "css": "banner-light.css",
-        "bg_top": "#f7f8fc",
-        "bg_bottom": "#eef1f8",
+        "bg_top": "#e9edf7",
+        "bg_bottom": "#dde3f2",
         "page": "#ffffff",
         "glow": "#5f64f4",
         "glow1": (0.10, 0.03),
         "glow2": (0.06, 0.02),
-        "grid": ("#8d93aa", 0.055),
+        "grid": ("#7f88a6", 0.06),
     },
 }
 

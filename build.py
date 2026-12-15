@@ -95,7 +95,7 @@ def width_tracked(d, s, f, tracking=1.0):
 
 
 def fit_note(d, note, max_w=420):
-    for size in [13, 12.5, 12, 11.5, 11, 10.5, 10, 9.5, 9]:
+    for size in [15, 14.5, 14, 13.5, 13, 12.5, 12, 11.5, 11, 10.5, 10, 9.5, 9]:
         f = font("CascadiaMono.ttf", size, "Regular")
         if d.textlength(note, font=f) / S <= max_w:
             return f
@@ -152,7 +152,7 @@ def plan_layout(cfg, d):
         raise ProfileError(f"block title is too long for {cols} columns: {bad!r}")
 
     value_font = None
-    for size in [15.5, 15, 14.5, 14, 13.5, 13, 12.5, 12, 11.5, 11]:
+    for size in [17.5, 17, 16.5, 16, 15.5, 15, 14.5, 14, 13.5, 13, 12.5, 12, 11.5, 11]:
         f = font("segoeui.ttf", size)
         if all(d.textlength(item, font=f) / S <= inner_w for b in blocks for item in b["items"]):
             value_font = f
@@ -166,7 +166,7 @@ def plan_layout(cfg, d):
     contact_lines = []
     if contacts:
         contact_lines = [link_text(url) for url in contacts["links"]]
-        for size in [13.5, 13, 12.5, 12, 11.5, 11, 10.5, 10]:
+        for size in [15.5, 15, 14.5, 14, 13.5, 13, 12.5, 12, 11.5, 11, 10.5, 10]:
             f = font("CascadiaMono.ttf", size, "Regular")
             if all(d.textlength(t, font=f) / S <= inner_w for t in contact_lines):
                 contact_font = f
@@ -175,7 +175,7 @@ def plan_layout(cfg, d):
             raise ProfileError(f"contact link is too long for {cols} columns; shorten it")
 
     def block_needed(nlines):
-        return (56 if nlines == 1 else 50 + 22 * (nlines - 1)) + 24
+        return (56 if nlines == 1 else 50 + 24 * (nlines - 1)) + 24
 
     def contact_needed(nlines):
         return (50 + 26 * (nlines - 1)) + 24
@@ -212,7 +212,7 @@ def plan_layout(cfg, d):
 
 
 def fit_wordmark(d, profile, max_w=520):
-    for size in range(50, 35, -1):
+    for size in range(52, 35, -1):
         f = font("bahnschrift.ttf", size, "Bold")
         if d.textlength(profile["name"] + profile["suffix"], font=f) / S <= max_w:
             return f
@@ -220,7 +220,7 @@ def fit_wordmark(d, profile, max_w=520):
 
 
 def fit_tagline(d, tagline, max_w=CONTENT_W):
-    for size in [17, 16.5, 16, 15.5, 15, 14.5, 14, 13.5, 13, 12.5, 12]:
+    for size in [19, 18.5, 18, 17.5, 17, 16.5, 16, 15.5, 15, 14.5, 14, 13.5, 13, 12.5, 12]:
         f = font("segoeui.ttf", size)
         if d.textlength(tagline, font=f) / S <= max_w:
             return f
@@ -360,11 +360,11 @@ def render_svg(cfg, css_text):
         out.append(f'<text class="label" x="{fnum(tx0 + 30)}" y="{fnum(by_label)}" '
                    f'font-size="{fnum(label_size)}" letter-spacing="{fnum(tracking)}">'
                    f'{esc(tile["title"].upper())}</text>')
-        by_plus = baseline(d, ty0 + 18.5, font("CascadiaMono.ttf", 15, "SemiBold"))
+        by_plus = baseline(d, ty0 + 18.5, font("CascadiaMono.ttf", 17, "SemiBold"))
         out.append(f'<text class="plus" x="{fnum(tx1 - 16)}" y="{fnum(by_plus)}" '
-                   f'font-size="15" text-anchor="end">+</text>')
+                   f'font-size="17" text-anchor="end">+</text>')
         lines = tile["lines"]
-        cys = [ty0 + 56] if len(lines) == 1 else [ty0 + 50 + i * 22 for i in range(len(lines))]
+        cys = [ty0 + 56] if len(lines) == 1 else [ty0 + 50 + i * 24 for i in range(len(lines))]
         for items, cyy in zip(lines, cys):
             spans = []
             for j, part in enumerate(items):

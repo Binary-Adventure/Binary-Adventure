@@ -77,44 +77,44 @@
 <rect width="1120" height="490" fill="url(#grid)"/>
 <path class="tick" d="M22 22 h9 M22 22 v9 M1098 22 h-9 M1098 22 v9 M22 468 h9 M22 468 v-9 M1098 468 h-9 M1098 468 v-9"/>
 <g transform="translate(60 30)">
-<text class="word" x="56" y="90.5" font-size="50">Milat<tspan class="word-accent">.dev</tspan></text>
-<text class="tagline" x="56" y="122" font-size="17">Python · парсеры · боты · автоматизация</text>
+<text class="word" x="56" y="91" font-size="52">Milat<tspan class="word-accent">.dev</tspan></text>
+<text class="tagline" x="56" y="122.5" font-size="19">Python · парсеры · боты · автоматизация</text>
 <line class="divider" x1="56" y1="146" x2="944" y2="146"/>
 <rect class="tile" x="56" y="164" width="288" height="106" rx="14"/>
 <line class="tile-hi" x1="70" y1="165" x2="330" y2="165"/>
 <rect class="dot" x="74" y="180" width="5" height="5" rx="1.2"/>
 <text class="label" x="86" y="185.5" font-size="12" letter-spacing="1.1">ЯЗЫК</text>
-<text class="plus" x="328" y="186" font-size="15" text-anchor="end">+</text>
-<text class="value" x="74" y="223.75" font-size="15.5"><tspan>Python</tspan><tspan class="sep"> · </tspan><tspan>asyncio</tspan><tspan class="sep"> · </tspan><tspan>SQL</tspan></text>
+<text class="plus" x="328" y="186.5" font-size="17" text-anchor="end">+</text>
+<text class="value" x="74" y="224.25" font-size="17.5"><tspan>Python</tspan><tspan class="sep"> · </tspan><tspan>asyncio</tspan><tspan class="sep"> · </tspan><tspan>SQL</tspan></text>
 <rect class="tile" x="356" y="164" width="288" height="106" rx="14"/>
 <line class="tile-hi" x1="370" y1="165" x2="630" y2="165"/>
 <rect class="dot" x="374" y="180" width="5" height="5" rx="1.2"/>
 <text class="label" x="386" y="185.5" font-size="12" letter-spacing="1.1">ДАННЫЕ</text>
-<text class="plus" x="628" y="186" font-size="15" text-anchor="end">+</text>
-<text class="value" x="374" y="217.75" font-size="15.5"><tspan>PostgreSQL</tspan><tspan class="sep"> · </tspan><tspan>SQLite</tspan></text>
-<text class="value" x="374" y="239.75" font-size="15.5"><tspan>pandas</tspan><tspan class="sep"> · </tspan><tspan>pdfplumber</tspan></text>
+<text class="plus" x="628" y="186.5" font-size="17" text-anchor="end">+</text>
+<text class="value" x="374" y="218.25" font-size="17.5"><tspan>PostgreSQL</tspan><tspan class="sep"> · </tspan><tspan>SQLite</tspan></text>
+<text class="value" x="374" y="242.25" font-size="17.5"><tspan>pandas</tspan><tspan class="sep"> · </tspan><tspan>pdfplumber</tspan></text>
 <rect class="tile" x="656" y="164" width="288" height="106" rx="14"/>
 <line class="tile-hi" x1="670" y1="165" x2="930" y2="165"/>
 <rect class="dot" x="674" y="180" width="5" height="5" rx="1.2"/>
 <text class="label" x="686" y="185.5" font-size="12" letter-spacing="1.1">БОТЫ</text>
-<text class="plus" x="928" y="186" font-size="15" text-anchor="end">+</text>
-<text class="value" x="674" y="223.75" font-size="15.5"><tspan>aiogram 3</tspan><tspan class="sep"> · </tspan><tspan>discord.py</tspan><tspan class="sep"> · </tspan><tspan>FastAPI</tspan></text>
+<text class="plus" x="928" y="186.5" font-size="17" text-anchor="end">+</text>
+<text class="value" x="674" y="224.25" font-size="17.5"><tspan>aiogram 3</tspan><tspan class="sep"> · </tspan><tspan>discord.py</tspan><tspan class="sep"> · </tspan><tspan>FastAPI</tspan></text>
 <rect class="tile" x="56" y="282" width="288" height="106" rx="14"/>
 <line class="tile-hi" x1="70" y1="283" x2="330" y2="283"/>
 <rect class="dot" x="74" y="298" width="5" height="5" rx="1.2"/>
 <text class="label" x="86" y="303.5" font-size="12" letter-spacing="1.1">ПРОВЕРКА</text>
-<text class="plus" x="328" y="304" font-size="15" text-anchor="end">+</text>
-<text class="value" x="74" y="341.75" font-size="15.5"><tspan>pytest</tspan><tspan class="sep"> · </tspan><tspan>CI</tspan><tspan class="sep"> · </tspan><tspan>валидация данных</tspan></text>
+<text class="plus" x="328" y="304.5" font-size="17" text-anchor="end">+</text>
+<text class="value" x="74" y="342.25" font-size="17.5"><tspan>pytest</tspan><tspan class="sep"> · </tspan><tspan>CI</tspan><tspan class="sep"> · </tspan><tspan>валидация данных</tspan></text>
 <rect class="tile" x="356" y="282" width="288" height="106" rx="14"/>
 <line class="tile-hi" x1="370" y1="283" x2="630" y2="283"/>
 <rect class="dot" x="374" y="298" width="5" height="5" rx="1.2"/>
 <text class="label" x="386" y="303.5" font-size="12" letter-spacing="1.1">ИНСТРУМЕНТЫ</text>
-<text class="plus" x="628" y="304" font-size="15" text-anchor="end">+</text>
-<text class="value" x="374" y="341.75" font-size="15.5"><tspan>Docker</tspan><tspan class="sep"> · </tspan><tspan>Redis</tspan><tspan class="sep"> · </tspan><tspan>Git</tspan><tspan class="sep"> · </tspan><tspan>Excel</tspan></text>
+<text class="plus" x="628" y="304.5" font-size="17" text-anchor="end">+</text>
+<text class="value" x="374" y="342.25" font-size="17.5"><tspan>Docker</tspan><tspan class="sep"> · </tspan><tspan>Redis</tspan><tspan class="sep"> · </tspan><tspan>Git</tspan><tspan class="sep"> · </tspan><tspan>Excel</tspan></text>
 <rect class="contact" x="656" y="282" width="288" height="106" rx="14"/>
 <rect class="dot" x="674" y="298" width="5" height="5" rx="1.2"/>
 <text class="label contact-label" x="686" y="303.5" font-size="12" letter-spacing="1.1">СВЯЗЬ</text>
-<text class="contact-link" x="674" y="335.25" font-size="13.5">t.me/milat_contact</text>
-<text class="contact-link contact-link-muted" x="674" y="361.25" font-size="13.5">kwork.ru/user/_milat</text>
+<text class="contact-link" x="674" y="335.75" font-size="15.5">t.me/milat_contact</text>
+<text class="contact-link contact-link-muted" x="674" y="361.75" font-size="15.5">kwork.ru/user/_milat</text>
 </g>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
 <title id="title">Milat.dev — Python · парсеры · боты · автоматизация</title>
 <desc id="desc">Milat.dev — Python · парсеры · боты · автоматизация. Стек и навыки: язык — Python, asyncio, SQL; данные — PostgreSQL, SQLite, pandas, pdfplumber; боты — aiogram 3, discord.py, FastAPI; проверка — pytest, CI, валидация данных; инструменты — Docker, Redis, Git, Excel. Связь: t.me/milat_contact, kwork.ru/user/_milat.</desc>
 <style><![CDATA[
@@ -70,13 +70,21 @@
 <radialGradient id="glow1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5f64f4" stop-opacity="0.13"/><stop offset="0.5" stop-color="#5f64f4" stop-opacity="0.045"/><stop offset="1" stop-color="#5f64f4" stop-opacity="0"/></radialGradient>
 <radialGradient id="glow2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5f64f4" stop-opacity="0.085"/><stop offset="0.5" stop-color="#5f64f4" stop-opacity="0.028"/><stop offset="1" stop-color="#5f64f4" stop-opacity="0"/></radialGradient>
 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#747a9c" stroke-opacity="0.055" stroke-width="1"/></pattern>
+<linearGradient id="fade-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#0d1117" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade-bottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1117" stop-opacity="0"/><stop offset="1" stop-color="#0d1117"/></linearGradient>
+<linearGradient id="fade-left" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#0d1117" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade-right" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1117" stop-opacity="0"/><stop offset="1" stop-color="#0d1117"/></linearGradient>
 </defs>
-<rect width="1120" height="490" fill="url(#bg)"/>
-<ellipse cx="240" cy="70" rx="320" ry="190" fill="url(#glow1)"/>
-<ellipse cx="910" cy="410" rx="280" ry="180" fill="url(#glow2)"/>
-<rect width="1120" height="490" fill="url(#grid)"/>
-<path class="tick" d="M22 22 h9 M22 22 v9 M1098 22 h-9 M1098 22 v9 M22 468 h9 M22 468 v-9 M1098 468 h-9 M1098 468 v-9"/>
-<g transform="translate(60 30)">
+<rect width="1000" height="430" fill="url(#bg)"/>
+<ellipse cx="180" cy="40" rx="320" ry="190" fill="url(#glow1)"/>
+<ellipse cx="850" cy="380" rx="280" ry="180" fill="url(#glow2)"/>
+<rect width="1000" height="430" fill="url(#grid)"/>
+<rect x="0" y="0" width="1000" height="54" fill="url(#fade-top)"/>
+<rect x="0" y="376" width="1000" height="54" fill="url(#fade-bottom)"/>
+<rect x="0" y="0" width="64" height="430" fill="url(#fade-left)"/>
+<rect x="936" y="0" width="64" height="430" fill="url(#fade-right)"/>
+<path class="tick" d="M22 22 h9 M22 22 v9 M978 22 h-9 M978 22 v9 M22 408 h9 M22 408 v-9 M978 408 h-9 M978 408 v-9"/>
+<g transform="translate(0 0)">
 <text class="word" x="56" y="91" font-size="52">Milat<tspan class="word-accent">.dev</tspan></text>
 <text class="tagline" x="56" y="122.5" font-size="19">Python · парсеры · боты · автоматизация</text>
 <line class="divider" x1="56" y1="146" x2="944" y2="146"/>

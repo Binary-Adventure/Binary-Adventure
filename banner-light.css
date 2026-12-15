@@ -1,0 +1,60 @@
+/* GitHub profile header styles, light theme (embedded into assets/header-light.svg). */
+.word {
+  font-family: Bahnschrift, "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  fill: #171718;
+}
+.word-accent { fill: #5f64f4; }
+.tagline {
+  font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  fill: #58617a;
+}
+.note {
+  font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
+  fill: #6d748a;
+}
+.tick {
+  fill: none;
+  stroke: #8d94ab;
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+.divider { stroke: #d9deec; stroke-width: 1; }
+.tile {
+  fill: #ffffff;
+  stroke: #d5daeb;
+  stroke-width: 1;
+}
+.tile-hi {
+  stroke: #ffffff;
+  stroke-opacity: 0;
+  stroke-width: 1;
+}
+.dot { fill: #5f64f4; }
+.label {
+  font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
+  font-weight: 600;
+  fill: #5a637a;
+}
+.plus {
+  font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
+  font-weight: 600;
+  fill: #8a90a8;
+}
+.value {
+  font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  fill: #1c1f2a;
+}
+.sep { fill: #9aa1b8; }
+.contact {
+  fill: #eef0ff;
+  stroke: #5f64f4;
+  stroke-opacity: 0.75;
+  stroke-width: 1;
+}
+.contact-label { fill: #4b50d4; }
+.contact-link {
+  font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
+  fill: #1c1f2a;
+}
+.contact-link-muted { fill: #5a637a; }

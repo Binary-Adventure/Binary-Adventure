@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+<title id="title">Milat.dev — Python · парсеры · боты · автоматизация</title>
+<desc id="desc">Milat.dev — Python · парсеры · боты · автоматизация. Стек и навыки: язык — Python, asyncio, SQL; данные — PostgreSQL, SQLite, pandas, pdfplumber; боты — aiogram 3, discord.py, FastAPI; проверка — pytest, CI, валидация данных; инструменты — Docker, Redis, Git, Excel. Связь: t.me/milat_contact, kwork.ru/user/_milat.</desc>
+<style><![CDATA[
+/* GitHub profile header styles, light theme (embedded into assets/header-light.svg). */
+.word {
+  font-family: Bahnschrift, "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  fill: #171718;
+}
+.word-accent { fill: #5f64f4; }
+.tagline {
+  font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  fill: #58617a;
+}
+.note {
+  font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
+  fill: #6d748a;
+}
+.tick {
+  fill: none;
+  stroke: #8d94ab;
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+.divider { stroke: #d9deec; stroke-width: 1; }
+.tile {
+  fill: #ffffff;
+  stroke: #d5daeb;
+  stroke-width: 1;
+}
+.tile-hi {
+  stroke: #ffffff;
+  stroke-opacity: 0;
+  stroke-width: 1;
+}
+.dot { fill: #5f64f4; }
+.label {
+  font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
+  font-weight: 600;
+  fill: #5a637a;
+}
+.plus {
+  font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
+  font-weight: 600;
+  fill: #8a90a8;
+}
+.value {
+  font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  fill: #1c1f2a;
+}
+.sep { fill: #9aa1b8; }
+.contact {
+  fill: #eef0ff;
+  stroke: #5f64f4;
+  stroke-opacity: 0.75;
+  stroke-width: 1;
+}
+.contact-label { fill: #4b50d4; }
+.contact-link {
+  font-family: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, "Courier New", monospace;
+  fill: #1c1f2a;
+}
+.contact-link-muted { fill: #5a637a; }
+
+]]></style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8fc"/><stop offset="1" stop-color="#eef1f8"/></linearGradient>
+<radialGradient id="glow1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5f64f4" stop-opacity="0.1"/><stop offset="0.5" stop-color="#5f64f4" stop-opacity="0.03"/><stop offset="1" stop-color="#5f64f4" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5f64f4" stop-opacity="0.06"/><stop offset="0.5" stop-color="#5f64f4" stop-opacity="0.02"/><stop offset="1" stop-color="#5f64f4" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8d93aa" stroke-opacity="0.055" stroke-width="1"/></pattern>
+<linearGradient id="fade-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade-bottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="fade-left" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade-right" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+</defs>
+<rect width="1000" height="430" fill="url(#bg)"/>
+<ellipse cx="180" cy="40" rx="320" ry="190" fill="url(#glow1)"/>
+<ellipse cx="850" cy="380" rx="280" ry="180" fill="url(#glow2)"/>
+<rect width="1000" height="430" fill="url(#grid)"/>
+<rect x="0" y="0" width="1000" height="54" fill="url(#fade-top)"/>
+<rect x="0" y="376" width="1000" height="54" fill="url(#fade-bottom)"/>
+<rect x="0" y="0" width="64" height="430" fill="url(#fade-left)"/>
+<rect x="936" y="0" width="64" height="430" fill="url(#fade-right)"/>
+<path class="tick" d="M22 22 h9 M22 22 v9 M978 22 h-9 M978 22 v9 M22 408 h9 M22 408 v-9 M978 408 h-9 M978 408 v-9"/>
+<g transform="translate(0 0)">
+<text class="word" x="56" y="91" font-size="52">Milat<tspan class="word-accent">.dev</tspan></text>
+<text class="tagline" x="56" y="122.5" font-size="19">Python · парсеры · боты · автоматизация</text>
+<line class="divider" x1="56" y1="146" x2="944" y2="146"/>
+<rect class="tile" x="56" y="164" width="288" height="106" rx="14"/>
+<line class="tile-hi" x1="70" y1="165" x2="330" y2="165"/>
+<rect class="dot" x="74" y="180" width="5" height="5" rx="1.2"/>
+<text class="label" x="86" y="185.5" font-size="12" letter-spacing="1.1">ЯЗЫК</text>
+<text class="plus" x="328" y="186.5" font-size="17" text-anchor="end">+</text>
+<text class="value" x="74" y="224.25" font-size="17.5"><tspan>Python</tspan><tspan class="sep"> · </tspan><tspan>asyncio</tspan><tspan class="sep"> · </tspan><tspan>SQL</tspan></text>
+<rect class="tile" x="356" y="164" width="288" height="106" rx="14"/>
+<line class="tile-hi" x1="370" y1="165" x2="630" y2="165"/>
+<rect class="dot" x="374" y="180" width="5" height="5" rx="1.2"/>
+<text class="label" x="386" y="185.5" font-size="12" letter-spacing="1.1">ДАННЫЕ</text>
+<text class="plus" x="628" y="186.5" font-size="17" text-anchor="end">+</text>
+<text class="value" x="374" y="218.25" font-size="17.5"><tspan>PostgreSQL</tspan><tspan class="sep"> · </tspan><tspan>SQLite</tspan></text>
+<text class="value" x="374" y="242.25" font-size="17.5"><tspan>pandas</tspan><tspan class="sep"> · </tspan><tspan>pdfplumber</tspan></text>
+<rect class="tile" x="656" y="164" width="288" height="106" rx="14"/>
+<line class="tile-hi" x1="670" y1="165" x2="930" y2="165"/>
+<rect class="dot" x="674" y="180" width="5" height="5" rx="1.2"/>
+<text class="label" x="686" y="185.5" font-size="12" letter-spacing="1.1">БОТЫ</text>
+<text class="plus" x="928" y="186.5" font-size="17" text-anchor="end">+</text>
+<text class="value" x="674" y="224.25" font-size="17.5"><tspan>aiogram 3</tspan><tspan class="sep"> · </tspan><tspan>discord.py</tspan><tspan class="sep"> · </tspan><tspan>FastAPI</tspan></text>
+<rect class="tile" x="56" y="282" width="288" height="106" rx="14"/>
+<line class="tile-hi" x1="70" y1="283" x2="330" y2="283"/>
+<rect class="dot" x="74" y="298" width="5" height="5" rx="1.2"/>
+<text class="label" x="86" y="303.5" font-size="12" letter-spacing="1.1">ПРОВЕРКА</text>
+<text class="plus" x="328" y="304.5" font-size="17" text-anchor="end">+</text>
+<text class="value" x="74" y="342.25" font-size="17.5"><tspan>pytest</tspan><tspan class="sep"> · </tspan><tspan>CI</tspan><tspan class="sep"> · </tspan><tspan>валидация данных</tspan></text>
+<rect class="tile" x="356" y="282" width="288" height="106" rx="14"/>
+<line class="tile-hi" x1="370" y1="283" x2="630" y2="283"/>
+<rect class="dot" x="374" y="298" width="5" height="5" rx="1.2"/>
+<text class="label" x="386" y="303.5" font-size="12" letter-spacing="1.1">ИНСТРУМЕНТЫ</text>
+<text class="plus" x="628" y="304.5" font-size="17" text-anchor="end">+</text>
+<text class="value" x="374" y="342.25" font-size="17.5"><tspan>Docker</tspan><tspan class="sep"> · </tspan><tspan>Redis</tspan><tspan class="sep"> · </tspan><tspan>Git</tspan><tspan class="sep"> · </tspan><tspan>Excel</tspan></text>
+<rect class="contact" x="656" y="282" width="288" height="106" rx="14"/>
+<rect class="dot" x="674" y="298" width="5" height="5" rx="1.2"/>
+<text class="label contact-label" x="686" y="303.5" font-size="12" letter-spacing="1.1">СВЯЗЬ</text>
+<text class="contact-link" x="674" y="335.75" font-size="15.5">t.me/milat_contact</text>
+<text class="contact-link contact-link-muted" x="674" y="361.75" font-size="15.5">kwork.ru/user/_milat</text>
+</g>
+</svg>

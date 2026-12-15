@@ -7,8 +7,8 @@
   },
   "layout": {
     "columns": 3,
-    "pad_x": 60,
-    "pad_y": 30
+    "pad_x": 0,
+    "pad_y": 0
   },
   "blocks": [
     {

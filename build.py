@@ -1,14 +1,17 @@
 """Build the GitHub profile header from profile.json.
 
-Reads profile.json + banner.css, writes:
-  assets/header.svg  - vector banner (graphite #171718 + periwinkle #5F64F4)
-  README.md          - embeds the SVG with generated alt text
-  preview.html       - local browser preview of the same SVG
+Reads profile.json + banner.css (dark) + banner-light.css (light), writes:
+  assets/header-dark.svg  - dark theme banner (graphite + periwinkle, edges fade to #0d1117)
+  assets/header-light.svg - light theme banner (edges fade to GitHub white #ffffff)
+  README.md               - <picture> switching both SVGs by prefers-color-scheme
+  preview.html            - local browser preview of both themes
 
 GitHub strips <style> and style="" in Markdown, so a live HTML/CSS block cannot
-be embedded directly; the SVG carries its own CSS and is rendered by GitHub as
-an image. Layout is data-driven: adding/removing blocks, items, links or changing
-columns re-lays out the grid and recalculates the SVG height.
+be embedded directly; each SVG carries its own CSS and is rendered by GitHub as
+an image. Edges are painted with a gradient to the GitHub page colour, so the
+image rectangle melts into the page. Layout is data-driven: adding/removing
+blocks, items, links or changing columns re-lays out the grid and recalculates
+the SVG height.
 
 Run from the profile project folder:
     python build.py
@@ -36,16 +39,31 @@ CONTENT_W = 888
 GAP = 12
 MIN_TILE_H = 106
 
-ACCENT = "#5f64f4"
-ACCENT_SOFT = "#7a7ffa"
-WHITE = "#f5f6fa"
-TEXT = "#e8e9f0"
-MUTED = "#aab2ce"
-DIM = "#7d84a0"
-FAINT = "#5c627c"
-LINE = "#2c2e3e"
-PANEL = "#1c1d24"
-TICK = "#4e526c"
+FADE_X = 64
+FADE_Y = 54
+
+THEMES = {
+    "dark": {
+        "css": "banner.css",
+        "bg_top": "#1a1a1f",
+        "bg_bottom": "#111113",
+        "page": "#0d1117",
+        "glow": "#5f64f4",
+        "glow1": (0.13, 0.045),
+        "glow2": (0.085, 0.028),
+        "grid": ("#747a9c", 0.055),
+    },
+    "light": {
+        "css": "banner-light.css",
+        "bg_top": "#f7f8fc",
+        "bg_bottom": "#eef1f8",
+        "page": "#ffffff",
+        "glow": "#5f64f4",
+        "glow1": (0.10, 0.03),
+        "glow2": (0.06, 0.02),
+        "grid": ("#8d93aa", 0.055),
+    },
+}
 
 _font_cache = {}
 
@@ -241,12 +259,9 @@ def build_alt(cfg):
     return " ".join(parts)
 
 
-def markdown_alt(text):
-    return text.replace("\\", "\\\\").replace("[", r"\[").replace("]", r"\]")
-
-
 # ------------------------------------------------------------------ SVG
-def render_svg(cfg, css_text):
+def render_svg(cfg, theme_name, css_text):
+    theme = THEMES[theme_name]
     d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     plan = plan_layout(cfg, d)
     H = plan["base_height"]
@@ -261,6 +276,11 @@ def render_svg(cfg, css_text):
     f_note = fit_note(d, note) if note else None
     word_size = f_word.size / S
     tag_size = f_tag.size / S
+    page = theme["page"]
+    glow = theme["glow"]
+    g1a, g1b = theme["glow1"]
+    g2a, g2b = theme["glow2"]
+    grid_color, grid_opacity = theme["grid"]
 
     out = []
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{fnum(canvas_w)}" height="{fnum(canvas_h)}" '
@@ -269,20 +289,32 @@ def render_svg(cfg, css_text):
     out.append(f'<desc id="desc">{esc(alt)}</desc>')
     out.append(f'<style><![CDATA[\n{css_text}\n]]></style>')
     out.append("<defs>")
-    out.append('<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">'
-               '<stop offset="0" stop-color="#1a1a1f"/><stop offset="1" stop-color="#111113"/>'
-               '</linearGradient>')
-    out.append('<radialGradient id="glow1" cx="50%" cy="50%" r="50%">'
-               '<stop offset="0" stop-color="#5f64f4" stop-opacity="0.13"/>'
-               '<stop offset="0.5" stop-color="#5f64f4" stop-opacity="0.045"/>'
-               '<stop offset="1" stop-color="#5f64f4" stop-opacity="0"/></radialGradient>')
-    out.append('<radialGradient id="glow2" cx="50%" cy="50%" r="50%">'
-               '<stop offset="0" stop-color="#5f64f4" stop-opacity="0.085"/>'
-               '<stop offset="0.5" stop-color="#5f64f4" stop-opacity="0.028"/>'
-               '<stop offset="1" stop-color="#5f64f4" stop-opacity="0"/></radialGradient>')
-    out.append('<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">'
-               '<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#747a9c" stroke-opacity="0.055" stroke-width="1"/>'
-               '</pattern>')
+    out.append(f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">'
+               f'<stop offset="0" stop-color="{theme["bg_top"]}"/>'
+               f'<stop offset="1" stop-color="{theme["bg_bottom"]}"/></linearGradient>')
+    out.append(f'<radialGradient id="glow1" cx="50%" cy="50%" r="50%">'
+               f'<stop offset="0" stop-color="{glow}" stop-opacity="{g1a}"/>'
+               f'<stop offset="0.5" stop-color="{glow}" stop-opacity="{g1b}"/>'
+               f'<stop offset="1" stop-color="{glow}" stop-opacity="0"/></radialGradient>')
+    out.append(f'<radialGradient id="glow2" cx="50%" cy="50%" r="50%">'
+               f'<stop offset="0" stop-color="{glow}" stop-opacity="{g2a}"/>'
+               f'<stop offset="0.5" stop-color="{glow}" stop-opacity="{g2b}"/>'
+               f'<stop offset="1" stop-color="{glow}" stop-opacity="0"/></radialGradient>')
+    out.append(f'<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">'
+               f'<path d="M 40 0 L 0 0 0 40" fill="none" stroke="{grid_color}" '
+               f'stroke-opacity="{grid_opacity}" stroke-width="1"/></pattern>')
+    out.append(f'<linearGradient id="fade-top" x1="0" y1="0" x2="0" y2="1">'
+               f'<stop offset="0" stop-color="{page}"/><stop offset="1" stop-color="{page}" stop-opacity="0"/>'
+               f'</linearGradient>')
+    out.append(f'<linearGradient id="fade-bottom" x1="0" y1="0" x2="0" y2="1">'
+               f'<stop offset="0" stop-color="{page}" stop-opacity="0"/><stop offset="1" stop-color="{page}"/>'
+               f'</linearGradient>')
+    out.append(f'<linearGradient id="fade-left" x1="0" y1="0" x2="1" y2="0">'
+               f'<stop offset="0" stop-color="{page}"/><stop offset="1" stop-color="{page}" stop-opacity="0"/>'
+               f'</linearGradient>')
+    out.append(f'<linearGradient id="fade-right" x1="0" y1="0" x2="1" y2="0">'
+               f'<stop offset="0" stop-color="{page}" stop-opacity="0"/><stop offset="1" stop-color="{page}"/>'
+               f'</linearGradient>')
     out.append("</defs>")
 
     # background (full frame, including safe padding)
@@ -290,6 +322,14 @@ def render_svg(cfg, css_text):
     out.append(f'<ellipse cx="{fnum(pad_x + 180)}" cy="{fnum(pad_y + 40)}" rx="320" ry="190" fill="url(#glow1)"/>')
     out.append(f'<ellipse cx="{fnum(pad_x + 850)}" cy="{fnum(pad_y + H - 50)}" rx="280" ry="180" fill="url(#glow2)"/>')
     out.append(f'<rect width="{fnum(canvas_w)}" height="{fnum(canvas_h)}" fill="url(#grid)"/>')
+
+    # edges melt into the GitHub page colour
+    fx = min(FADE_X, canvas_w / 2)
+    fy = min(FADE_Y, canvas_h / 2)
+    out.append(f'<rect x="0" y="0" width="{fnum(canvas_w)}" height="{fnum(fy)}" fill="url(#fade-top)"/>')
+    out.append(f'<rect x="0" y="{fnum(canvas_h - fy)}" width="{fnum(canvas_w)}" height="{fnum(fy)}" fill="url(#fade-bottom)"/>')
+    out.append(f'<rect x="0" y="0" width="{fnum(fx)}" height="{fnum(canvas_h)}" fill="url(#fade-left)"/>')
+    out.append(f'<rect x="{fnum(canvas_w - fx)}" y="0" width="{fnum(fx)}" height="{fnum(canvas_h)}" fill="url(#fade-right)"/>')
 
     # corner ticks sit on the outer frame corners
     m, ln = 22, 9
@@ -383,18 +423,36 @@ def render_readme(cfg, alt):
     return (
         "<!-- Generated by build.py from profile.json. Edit profile.json (or use manage.py) "
         "and run: python build.py -->\n"
-        f"![{markdown_alt(alt)}](assets/header.svg)\n"
+        "<picture>\n"
+        "  <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/header-dark.svg\">\n"
+        "  <source media=\"(prefers-color-scheme: light)\" srcset=\"assets/header-light.svg\">\n"
+        f"  <img alt=\"{esc(alt)}\" src=\"assets/header-dark.svg\">\n"
+        "</picture>\n"
     )
 
 
 def render_preview(cfg, alt):
     title = cfg["profile"]["name"] + cfg["profile"]["suffix"]
+    a = esc(alt)
     return (
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         f"<title>{esc(title)} — profile header preview</title>\n"
-        "<style>html,body{margin:0;background:#0d0d0f}main{max-width:1200px;margin:0 auto;padding:24px}"
-        "img{display:block;width:100%;height:auto;border-radius:14px}</style>\n"
-        f"</head>\n<body>\n<main><img src=\"assets/header.svg\" alt=\"{esc(alt)}\"></main>\n</body>\n</html>\n"
+        "<style>\n"
+        "html,body{margin:0;background:#0d0d0f;font-family:'Segoe UI',Arial,sans-serif}\n"
+        ".panel{padding:22px 24px 30px}\n"
+        ".panel.dark{background:#0d1117;color:#8b949e}\n"
+        ".panel.light{background:#ffffff;color:#57606a}\n"
+        ".caption{max-width:1200px;margin:0 auto 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}\n"
+        ".box{max-width:1200px;margin:0 auto;border-radius:6px;padding:16px;box-sizing:border-box}\n"
+        ".dark .box{background:#0d1117;border:1px solid #3d444d}\n"
+        ".light .box{background:#ffffff;border:1px solid #d0d7de}\n"
+        "img{display:block;width:100%;height:auto}\n"
+        "</style>\n</head>\n<body>\n"
+        "<div class=\"panel dark\"><div class=\"caption\">GitHub dark theme · page #0d1117</div>"
+        f"<div class=\"box\"><img src=\"assets/header-dark.svg\" alt=\"{a}\"></div></div>\n"
+        "<div class=\"panel light\"><div class=\"caption\">GitHub light theme · page #ffffff</div>"
+        f"<div class=\"box\"><img src=\"assets/header-light.svg\" alt=\"{a}\"></div></div>\n"
+        "</body>\n</html>\n"
     )
 
 
@@ -411,32 +469,39 @@ def build(data_path=DATA_PATH, out_dir=ROOT, css_path=CSS_PATH):
         "blocks": data["blocks"],
         "contacts": data.get("contacts"),
     }
-    css_text = Path(css_path).read_text(encoding="utf-8")
-    svg_text, plan, alt = render_svg(cfg, css_text)
+    css_dark = Path(css_path).read_text(encoding="utf-8")
+    css_light = Path(css_path).with_name("banner-light.css").read_text(encoding="utf-8")
+    css_texts = {"dark": css_dark, "light": css_light}
 
-    root = ET.fromstring(svg_text)  # self-check: valid XML
-    assert root.tag.endswith("svg")
-    assert root.attrib["width"] == fnum(plan["width"])
-    assert root.attrib["height"] == fnum(plan["height"])
-    assert plan["rows"] * plan["columns"] >= len(cfg["blocks"]) + (1 if cfg["contacts"] else 0)
-    for _, r, c, span in plan["placed"]:
-        assert 0 <= c and c + span <= plan["columns"]
-        assert HEADER_GY + (r + 1) * plan["row_h"] + r * GAP <= plan["base_height"] - BOTTOM_MARGIN
+    svg_paths = {}
+    plan = None
+    alt = None
+    for theme_name in THEMES:
+        svg_text, plan, alt = render_svg(cfg, theme_name, css_texts[theme_name])
+        root = ET.fromstring(svg_text)  # self-check: valid XML
+        assert root.tag.endswith("svg")
+        assert root.attrib["width"] == fnum(plan["width"])
+        assert root.attrib["height"] == fnum(plan["height"])
+        assert plan["rows"] * plan["columns"] >= len(cfg["blocks"]) + (1 if cfg["contacts"] else 0)
+        for _, r, c, span in plan["placed"]:
+            assert 0 <= c and c + span <= plan["columns"]
+            assert HEADER_GY + (r + 1) * plan["row_h"] + r * GAP <= plan["base_height"] - BOTTOM_MARGIN
+        theme_path = out_dir / "assets" / f"header-{theme_name}.svg"
+        theme_path.parent.mkdir(parents=True, exist_ok=True)
+        theme_path.write_text(svg_text, encoding="utf-8")
+        svg_paths[theme_name] = theme_path
 
-    header_path = out_dir / "assets" / "header.svg"
-    header_path.parent.mkdir(parents=True, exist_ok=True)
-    header_path.write_text(svg_text, encoding="utf-8")
     readme_path = out_dir / "README.md"
     readme_path.write_text(render_readme(cfg, alt), encoding="utf-8")
     preview_path = out_dir / "preview.html"
     preview_path.write_text(render_preview(cfg, alt), encoding="utf-8")
 
     info = {
-        "svg": header_path, "readme": readme_path, "preview": preview_path,
+        "svg": svg_paths["dark"], "svgs": svg_paths, "readme": readme_path, "preview": preview_path,
         "width": plan["width"], "height": plan["height"], "rows": plan["rows"], "columns": plan["columns"],
         "blocks": len(cfg["blocks"]), "contacts": bool(cfg["contacts"]),
     }
-    print(f"build: {data_path.name} -> {header_path} {fnum(plan['width'])}x{fnum(plan['height'])} "
+    print(f"build: {data_path.name} -> assets/header-{{dark,light}}.svg {fnum(plan['width'])}x{fnum(plan['height'])} "
           f"(content {W}x{fnum(plan['base_height'])}, pad {plan['pad_x']}/{plan['pad_y']}; "
           f"{len(cfg['blocks'])} blocks + {'contacts' if cfg['contacts'] else 'no contacts'}, "
           f"{plan['columns']} cols, {plan['rows']} rows); {readme_path.name}, {preview_path.name} updated")

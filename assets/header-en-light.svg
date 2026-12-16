@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
-<title id="title">Milat.dev — Python · parsers · bots · automation</title>
-<desc id="desc">Milat.dev — Python · parsers · bots · automation. Stack and skills: language — Python, asyncio, SQL; data — PostgreSQL, SQLite, pandas, pdfplumber; bots — aiogram 3, discord.py, FastAPI; checks — pytest, CI, data validation; tools — Docker, Redis, Git, Excel. Contact: t.me/milat_contact, kwork.ru/user/_milat.</desc>
+<title id="title">Milat-dev — Python · parsers · bots · automation</title>
+<desc id="desc">Milat-dev — Python · parsers · bots · automation. Stack and skills: language — Python, asyncio, SQL; data — PostgreSQL, SQLite, pandas, pdfplumber; bots — aiogram 3, discord.py, FastAPI; checks — pytest, CI, data validation; tools — Docker, Redis, Git, Excel. Contact: t.me/milat_contact, kwork.ru/user/_milat.</desc>
 <style><![CDATA[
 /* GitHub profile header styles, light theme (embedded into assets/header-light.svg). */
 .word {
@@ -84,7 +84,7 @@
 <rect x="936" y="0" width="64" height="430" fill="url(#fade-right)"/>
 <path class="tick" d="M22 22 h9 M22 22 v9 M978 22 h-9 M978 22 v9 M22 408 h9 M22 408 v-9 M978 408 h-9 M978 408 v-9"/>
 <g transform="translate(0 0)">
-<text class="word" x="56" y="91" font-size="52">Milat<tspan class="word-accent">.dev</tspan></text>
+<text class="word" x="56" y="91" font-size="52">Milat<tspan class="word-accent">-dev</tspan></text>
 <text class="tagline" x="56" y="122.5" font-size="19">Python · parsers · bots · automation</text>
 <line class="divider" x1="56" y1="146" x2="944" y2="146"/>
 <rect class="tile" x="56" y="164" width="288" height="106" rx="14"/>
